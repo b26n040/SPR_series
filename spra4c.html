@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPRA4c ｜ 搬入ロボット ── SPRA Project</title>
+<meta name="description" content="最終競技用の搬入ロボット SPRA4c。カラーセンサでライントレースし、超音波センサで収穫ロボットに追従。3Dプリント製の大型カゴでアスパラを運ぶ。制御はEV3。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%AC%3C/text%3E%3C/svg%3E">
+</head>
+<body class="t-spra4c">
+
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SPRA PROJECT</span>
+      <span class="brand-sub">第7班</span>
+    </a>
+    <nav class="nav-links" aria-label="メインナビゲーション">
+      <a href="index.html">ホーム</a>
+      <a href="spra3.html">SPRA3</a>
+      <a href="spra4h.html">SPRA4h</a>
+      <a href="spra4c.html" aria-current="page">SPRA4c</a>
+      <a href="index.html#compare">比較</a>
+      <a href="index.html#team">メンバー</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ ヒーロー ============ -->
+  <section class="robot-hero">
+    <div class="wrap robot-hero-grid">
+      <div>
+        <span class="badge">最終競技 ／ 搬入 (carry)</span>
+        <h1>SPRA4c</h1>
+        <p class="subtitle">受け取って、運ぶ。</p>
+        <p class="desc">
+          <a href="spra4h.html">SPRA4h</a> と同じ黒線をたどって走りながら、
+          超音波センサで前を走る収穫ロボットとの距離を測り、一定の間隔を保って追従します。
+          背中の大型カゴで、摘み取られたアスパラを受け取って運搬します。
+        </p>
+        <dl class="kv">
+          <dt>役割</dt><dd>搬入 ── carry の c</dd>
+          <dt>制御</dt><dd>EV3</dd>
+          <dt>センサ</dt><dd>超音波 ×1（追従）／ カラー ×1（ライントレース）</dd>
+          <dt>積載</dt><dd>3Dプリント製の大型カゴ</dd>
+        </dl>
+      </div>
+      <figure>
+        <img src="assets/img/spra4c-main.jpg" alt="LEGO EV3ベースの走行体に、格子状の白い3Dプリント製の大型カゴを載せ、前方下部に超音波センサを取り付けた搬入ロボット" width="1462" height="1096">
+        <figcaption>SPRA4c の全体。前方下部の黒い部品が超音波センサ</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ ハードウェア ============ -->
+  <section id="hardware">
+    <div class="wrap">
+      <p class="sec-label">Hardware</p>
+      <h2 class="sec-title">ハードウェア構成</h2>
+      <p class="sec-lead">
+        EV3の走行体に3Dプリント製のカゴを載せた、シンプルな構成です。
+        複雑な機構を持たないぶん、追従の安定性に振り切っています。
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>SPRA4c の構成部品</caption>
+          <thead>
+            <tr><th scope="col">部品</th><th scope="col">数</th><th scope="col">役割</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">駆動用モータ</th><td>2</td><td>左右の車輪。走行と旋回</td></tr>
+            <tr><th scope="row">超音波センサ</th><td>1</td><td>前方の収穫ロボットとの距離を測定し、追従に使う</td></tr>
+            <tr><th scope="row">カラーセンサ</th><td>1</td><td>畝を囲む黒線を検出してライントレースする</td></tr>
+            <tr><th scope="row">カゴ（コンテナ）</th><td>1</td><td>3Dプリント製の大型カゴ。収穫されたアスパラを受け取る</td></tr>
+            <tr><th scope="row">EV3インテリジェントブロック</th><td>1</td><td>制御。センサ入力から走行モータを駆動する</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:2rem">
+        <div class="panel">
+          <h3>カゴ</h3>
+          <p style="margin-bottom:0">
+            格子状の3Dプリント部品で、機体の上面をほぼ占める大きさです。
+            収穫ロボットはアームを旋回させてアスパラを落とすため、
+            受け口が広いほど取りこぼしが起きにくくなります。
+          </p>
+        </div>
+        <div class="panel">
+          <h3>超音波センサ</h3>
+          <p style="margin-bottom:0">
+            機体の前方下部、カゴより前に張り出す位置に取り付けています。
+            前を走る収穫ロボットの走行部を正面から捉える高さです。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 追従のしくみ ============ -->
+  <section id="follow">
+    <div class="wrap">
+      <p class="sec-label">Coordination</p>
+      <h2 class="sec-title">2台の連携 ── 通信を使わない追従</h2>
+      <p class="sec-lead">
+        SPRA4h と SPRA4c は、Bluetooth などによる通信で同期していません。
+        2台は完全に独立して動いており、連携は<strong>センサだけ</strong>で成立させています。
+      </p>
+
+      <ol class="steps">
+        <li>
+          <h4>同じ黒線をたどる</h4>
+          <p>カラーセンサで畝を囲む黒線を検出し、収穫ロボットと同じループ上を走行する。</p>
+        </li>
+        <li>
+          <h4>距離を測る</h4>
+          <p>超音波センサで前方の収穫ロボットまでの距離を常に測定する。</p>
+        </li>
+        <li>
+          <h4>間隔を保つ</h4>
+          <p>距離が近づけば減速・停止し、離れれば追いつく。結果として一定の間隔が保たれる。</p>
+        </li>
+        <li>
+          <h4>受け取る</h4>
+          <p>収穫ロボットが停止して収穫している間、SPRA4c も後ろで停止し、カゴを受け渡し位置に置く。</p>
+        </li>
+      </ol>
+
+      <div class="callout" style="margin-top:2rem">
+        <p><strong>通信を使わない設計の意味。</strong>
+        2台の間で状態を送り合う仕組みを作れば同期はしやすくなりますが、通信が途切れた時点で連携全体が止まります。
+        SPRA4c は「前が止まれば自分も止まる」という関係だけで追従するため、
+        相手の内部状態を一切知らなくても成立します。制御系が LabVIEW と EV3 に分かれていても、そのまま組み合わせられます。</p>
+      </div>
+
+      <div class="table-scroll" style="margin-top:2rem">
+        <table>
+          <caption>2台の関係</caption>
+          <thead>
+            <tr><th scope="col">項目</th><th scope="col">SPRA4h（収穫）</th><th scope="col">SPRA4c（搬入）</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">制御系</th><td>LabVIEW</td><td>EV3</td></tr>
+            <tr><th scope="row">ライン検出</th><td>カメラの映像から黒と白の境界を検出</td><td>カラーセンサ ×1</td></tr>
+            <tr><th scope="row">相手の把握</th><td>把握していない</td><td>超音波センサで距離のみ</td></tr>
+            <tr><th scope="row">相互通信</th><td colspan="2">なし（2台は独立して動作する）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ページャ ============ -->
+  <section>
+    <div class="wrap">
+      <div class="pager">
+        <a class="t-spra4h" href="spra4h.html">
+          <span class="dir">PREV ──</span>
+          <span class="name">SPRA4h</span>
+          <span class="note">相棒の収穫ロボット。ステレオ視と伸縮アーム</span>
+        </a>
+        <a class="t-spra3" href="spra3.html">
+          <span class="dir">ALSO ──</span>
+          <span class="name">SPRA3</span>
+          <span class="note">中間競技の固定型。すべての出発点</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>SPRA PROJECT</h4>
+        <p style="margin:0">知能メカトロニクス通論Ⅲ<br>第7班 アスパラガス収穫・搬入ロボット<br>2026年度</p>
+      </div>
+      <div>
+        <h4>機体</h4>
+        <ul>
+          <li><a href="spra3.html">SPRA3 ── 中間競技・固定型</a></li>
+          <li><a href="spra4h.html">SPRA4h ── 収穫ロボット</a></li>
+          <li><a href="spra4c.html">SPRA4c ── 搬入ロボット</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>このページ</h4>
+        <ul>
+          <li><a href="#hardware">ハードウェア構成</a></li>
+          <li><a href="#follow">2台の連携</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 第7班 ／ 掲載している写真・図はすべて班による撮影・作成です。</p>
+  </div>
+</footer>
+
+</body>
+</html>
