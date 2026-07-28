@@ -15,7 +15,7 @@
 
 ```
 ウェブページ/
-├── index.html          トップ（3機体の概要・競技課題・比較・振り返り・メンバー）
+├── index.html          トップ（3機体の概要・競技課題・比較・振り返り・班の体制）
 ├── spra3.html          SPRA3  中間競技の固定型ロボット
 ├── spra4h.html         SPRA4h 収穫ロボット
 ├── spra4c.html         SPRA4c 搬入ロボット
