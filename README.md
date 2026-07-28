@@ -20,6 +20,7 @@
 ├── spra4h.html         SPRA4h 収穫ロボット
 ├── spra4c.html         SPRA4c 搬入ロボット
 ├── README.md           このファイル
+├── robots.txt          検索エンジンのクロールを拒否する設定
 ├── .nojekyll           GitHub Pages の Jekyll 処理を無効化する空ファイル
 └── assets/
     ├── style.css       共通スタイルシート（1枚だけ）
@@ -46,6 +47,16 @@
 | 公開URL    | <https://b26n040.github.io/SPR_series/> |
 
 GitHub Pages の設定は **Settings → Pages → Source: `Deploy from a branch` ／ Branch: `main` ／ `/ (root)`**。
+
+### 検索避けの設定
+
+URLを知っている人だけが見られるよう、検索エンジンからの登録を拒否しています。
+
+- 全ページの `<head>` に `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">`
+- ルートに `robots.txt`（`Disallow: /`）
+
+> ⚠ これは**検索結果に出さないための設定**であり、アクセス制限ではありません。
+> URLを知っている人は誰でも閲覧できます。パスワードをかけることはできません。
 
 ## 更新するとき
 
