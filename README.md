@@ -40,10 +40,10 @@
 
 ## 公開先
 
-| | |
-|---|---|
-| リポジトリ | https://github.com/b26n040-apu/SPR_series |
-| 公開URL | https://b26n040-apu.github.io/SPR_series/ |
+|            |                                         |
+| ---------- | --------------------------------------- |
+| リポジトリ | <https://github.com/b26n040/SPR_series> |
+| 公開URL    | <https://b26n040.github.io/SPR_series/> |
 
 GitHub Pages の設定は **Settings → Pages → Source: `Deploy from a branch` ／ Branch: `main` ／ `/ (root)`**。
 
